@@ -71,7 +71,20 @@ const items = project.gallery.map((g) => {
 
   <section class="px-4 py-12 max-w-5xl mx-auto">
     <h1 class="text-4xl font-bold mb-4">{project.title}</h1>
-    <p class="text-xl text-gray-500 mb-8">{project.type}</p>
+    {
+      typeof project.type === "string" ? (
+        <p class="text-xl text-gray-500 mb-8">{project.type}</p>
+      ) : (
+        <div class="text-lg text-gray-600 dark:text-gray-300 mb-8 space-y-4">
+          {project.type.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p>
+            <strong class="text-theme-primary dark:text-theme-dark-primary">
+              {project.type.disciplines}
+            </strong>
+          </p>
+        </div>
+      )
+    }
 
     <!-- LightGallery container -->
     <LightGalleryWrapper items={items} title={project.title} client:load />

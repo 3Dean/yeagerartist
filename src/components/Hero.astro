@@ -2,28 +2,37 @@
 // src/components/Hero.astro
 ---
 
-<section class="relative w-full h-screen overflow-hidden">
+<section class="relative grid w-full min-h-[400px] overflow-hidden">
   <img
-    src="/images/islandbg-5.jpg"
+    src="/images/heroimage.jpg"
     alt="YeagerArtist Hero"
-    class="object-cover w-full h-full absolute inset-0 z-0"
+    class="col-start-1 row-start-1 object-cover w-full h-auto min-h-[400px] self-stretch z-0"
   />
+  <!-- At least 60% black keeps white text above 5.7:1 even over white pixels. -->
   <div
-    class="relative z-10 flex flex-col justify-center items-center h-full text-center text-white px-4"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0"
+    style="background: linear-gradient(to bottom, rgb(0 0 0 / 60%), rgb(0 0 0 / 72%) 50%, rgb(0 0 0 / 65%));"
+  ></div>
+  <div
+    class="col-start-1 row-start-1 relative z-10 flex flex-col justify-center items-center min-h-[400px] text-center text-white px-4 py-16"
   >
     <h1 class="text-4xl md:text-6xl font-bold mb-4">
-      Art, design, and places to explore.
+      I make worlds to step into.
     </h1>
+    <p class="text-lg md:text-xl mb-6">
+      Painted by hand. &#9679; Built in 3D. &#9679; Made to be explored.
+    </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a
         href="/projects"
-        class="bg-theme-primary hover:bg-theme-secondary text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-all"
+        class="bg-orange-800 hover:bg-orange-900 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         Explore My Work
       </a>
       <a
         href="#contact"
-        class="border border-white hover:bg-white hover:text-gray-900 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-all"
+        class="border border-white hover:bg-white hover:text-gray-900 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         Let&rsquo;s Talk
       </a>

@@ -20,7 +20,14 @@ export const projects = [
       slug: 'festival-booth',
       title: 'Painted Paths - Festival Booth Design',
       category: 'Environmental Design',
-      type: 'Exhibition Design',
+      type: {
+        paragraphs: [
+          'I bring my acrylic paintings to festivals around Connecticut in a booth designed to feel like a little escape into the woods.',
+          'Faux plants and relaxing sounds help set the scene. A handmade tree-stump stand displays a print of one of my paintings. I made it from a five-gallon bucket, spray foam, protective coating, paint, and plant materials.',
+          'I’m dreaming up more woodland-inspired props to give my paintings and prints a place of their own.',
+        ],
+        disciplines: 'Fine Art · Exhibition Design · Prop Making',
+      },
       description: 'A festival booth design for an artist’s exhibition of original paintings.',
       thumbnail: '/images/projects/boothoctober-thumb.jpg',
       gallery: [
@@ -41,9 +48,18 @@ export const projects = [
     },
   {
       slug: 'the-gallery',
-      title: 'Painted Paths — Interactive Art Gallery',
+      title: 'Painted Paths — Fine Art Meets Digital Experience',
       category: 'Three.js Environments',
-      type: '3D E-Commerce Experience',
+      type: {
+        paragraphs: [
+          'Painted Paths is an independent fine-art venture that brings original acrylic landscape paintings into an immersive digital environment.',
+          'Conceived, designed, and developed from the ground up, the project combines traditional painting with modern web technologies, 3D visualization, augmented reality, and e-commerce.',
+          'The experience features an interactive online gallery, allowing visitors to explore original artwork, discover available prints, and visualize paintings in their own spaces through AR.',
+          'Beyond the digital experience, Painted Paths extends into physical environments through custom art displays, experiential booth design, and direct-to-collector exhibitions.',
+        ],
+        disciplines:
+          'Creative Direction · Fine Art · 3D Design · Web Development · AR · E-Commerce',
+      },
       description: 'An online exhibition connecting my original acrylic paintings with an interactive 3D gallery and augmented-reality artwork viewing.',
       url: 'https://paintedpaths.studio/experience/',
       thumbnail: '/images/projects/env-project-17-thumbnail.jpg',
@@ -56,9 +72,17 @@ export const projects = [
     },
   {
       slug: 'the-factory',
-      title: 'The Factory — Art Community Concept',
+      title: 'The Factory — Where Art, Music, and Immersive Design Converge',
       category: 'Three.js Environments',
-      type: '3D Animation',
+      type: {
+        paragraphs: [
+          'The Factory is a conceptual 3D environment exploring the intersection of art, music, and interactive digital experiences.',
+          'Designed as a creative space that extends beyond traditional presentation, the project brings together environmental storytelling, architectural visualization, and atmospheric design to establish a distinctive virtual setting.',
+          'Developed as an independent Studio 10B project, The Factory demonstrates how immersive environments can transform the way audiences encounter creative work, bringing visual design, spatial composition, and digital technology together into a cohesive experience.',
+        ],
+        disciplines:
+          'Creative Direction · 3D Environment Design · Spatial Design · Interactive Experiences · Digital Art',
+      },
       description: 'An independent exploration of a real-time 3D environment conceived as a gathering place for an art community.',
       url: 'https://main.dp50w2vzohoj1.amplifyapp.com/',
       thumbnail: '/images/projects/factory-thumb.jpg',
@@ -423,6 +447,17 @@ export const projects = [
       thumbnail: '/images/projects/breakout-demo-thumb.jpg',
       gallery: [
         { src: 'https://vimeo.com/1081550423', poster: '/images/projects/breakout-demo-1.jpg' },
+      ]
+    },
+     {
+      slug: 'nestlewaters-video',
+      title: 'Nestle Waters Video',
+      category: 'Motion Graphics',
+      type: 'Corporate Video',
+      description: 'A corporate video for Nestle Waters.',
+      thumbnail: '/images/projects/nestlewaters-video-thumb.jpg',
+      gallery: [
+        { src: 'https://vimeo.com/74396041', poster: '/images/projects/nestlewaters-video-thumb.jpg' },
       ]
     },
    
