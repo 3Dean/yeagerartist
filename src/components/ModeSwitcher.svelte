@@ -30,6 +30,6 @@
         theme.set(currTheme)
     })
 </script>
-<button on:click={toggleTheme}>
+<button type="button" aria-label="Toggle color theme" on:click={toggleTheme}>
     <slot theme={currTheme}/>
 </button>

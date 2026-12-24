@@ -1,59 +1,119 @@
 ---
 export const prerender = true;
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { disciplines, selectedWork } from '../data/homePortfolio';
+import '../styles/home.css';
 
-import DefaultPageLayout from "$/layouts/default.astro";
-import Hero from "../components/Hero.astro";
+const title = 'Dean Yeager | Art Direction, Design & Creative Technology';
+const description = 'Senior art director, multidisciplinary designer and creative technologist. Explore Dean Yeager’s work across brand campaigns, motion, digital experiences, physical spaces and fine art.';
+const image = (name: string) => `/images/home/${name}-960.webp`;
+const srcset = (name: string) => `/images/home/${name}-480.webp 480w, ${image(name)} ${name === 'sanpellegrino' ? 813 : 960}w`;
 ---
-
-<Hero />
-
-<DefaultPageLayout
-  content={{
-    title: "Artist, Designer & 3D Environment Creator",
-    description:
-      "I'm Dean Yeager, a Connecticut-based artist and designer working across visual design, 3D environments, and interactive experiences. I bring ideas to life through concept development, animation, creative technology, and hands-on making.",
-  }}
-  showPageHeader={false}
->
-  <div class="hero">
-    <div class="hero__face">
-      <div class="author-card">
-        <img src="/images/lineart.svg" alt="Dean Yeager" title="Dean Yeager" />
-      </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} permalink="https://deanyeager.me/" image="https://deanyeager.me/images/home/perrier-960.webp" />
+    <link rel="canonical" href="https://deanyeager.me/" />
+  </head>
+  <body class="home-page font-sans antialiased">
+    <a class="home-skip" href="#main">Skip to content</a>
+    <div class="home-shell home-masthead">
+      <Header description="Art direction · Design · Creative technology" />
+      <Nav />
     </div>
-    <div class="hero__says">
-      <p class="text-base md:text-lg text-theme-secondary">
-        <h3 class="text-xl md:text-2xl font-semibold text-theme-primary">I make visual worlds&mdash;painted, animated, and built to be explored.</h3>
-        I&rsquo;m Dean, a Connecticut-based artist and designer. My work moves between painting, motion, 3D environments, and hands-on making, with a focus on atmosphere, materials, and the feeling of being somewhere.
-      </p>
-      <section id="contact" class="mt-8">
-        <h3 class="text-xl md:text-2xl font-semibold text-theme-primary">
-          Have a project in mind?
-        </h3>
-        <p class="mt-3 text-base md:text-lg text-theme-secondary">
-          I welcome conversations about visual design, motion, 3D environments,
-          and creative experiences&mdash;from an early concept to a defined
-          production brief.
-        </p>
+    <main id="main" tabindex="-1">
+      <section class="home-shell home-hero" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+          <p class="home-eyebrow">Independent thinking. Multidisciplinary making.</p>
+          <h1 id="home-title">Design across disciplines.<br /><span>Experience across industries.</span></h1>
+          <p class="home-identity">Senior art director, multidisciplinary designer and creative technologist.</p>
+          <p class="home-lead">I bring visual ideas to life across brand campaigns, motion graphics, digital experiences and physical spaces, combining decades of commercial design experience with exploration of emerging creative technologies.</p>
+          <div class="home-actions">
+            <a class="home-button home-button-primary" href="#selected-work">Explore My Work <span aria-hidden="true">↓</span></a>
+            <a class="home-text-link" href="/brand-design/">Brand &amp; Art Direction <span aria-hidden="true">↗︎</span></a>
+          </div>
+        </div>
+        <figure class="home-hero-figure">
+          <a href="/projects/perrier-warhol/" aria-label="View the Perrier campaign project">
+            <img src={image('perrier')} srcset={srcset('perrier')} sizes="(min-width: 1000px) 42vw, 100vw" width="1200" height="844" alt="Perrier microsite design extending established Andy Warhol campaign artwork" fetchpriority="high" decoding="async" />
+          </a>
+          <figcaption><span>Perrier / Campaign → digital</span><span>Visual design &amp; adaptation</span></figcaption>
+        </figure>
       </section>
-    </div>
-  </div>
-</DefaultPageLayout>
 
-<style>
-  .hero {
-    @apply flex flex-col md:flex-row gap-8 w-full transition-all pb-4;
-  }
-  .hero__face {
-    @apply flex md:flex-none justify-center;
-  }
-  .hero__says {
-    @apply flex-1 text-center md:text-left;
-  }
-  .author-card {
-    @apply h-48 w-48 md:h-56 bg-theme-primary dark:bg-theme-dark-primary rounded-full md:rounded-md shadow-lg;
-  }
-  .author-card img {
-    @apply rounded-full h-48 w-48 md:h-56;
-  }
-</style>
+      <section class="home-shell home-section" aria-labelledby="disciplines-title">
+        <div class="home-section-heading">
+          <div><p class="home-eyebrow">01 / Four ways into the work</p><h2 id="disciplines-title">A practice without silos.</h2></div>
+          <p>From a campaign’s first visual idea to the screen, the space and the things made by hand.</p>
+        </div>
+        <div class="home-disciplines">
+          {disciplines.map((discipline, index) => (
+            <a class="home-discipline" href={`#${discipline.id}-work`}>
+              <div class={`home-discipline-image home-image-${discipline.id}`}>
+                <img src={image(discipline.image)} srcset={srcset(discipline.image)} sizes="(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw" width="480" height="360" alt={discipline.alt} loading="lazy" decoding="async" />
+              </div>
+              <div class="home-discipline-title"><span class="home-number">0{index + 1}</span><h3>{discipline.name}</h3><span aria-hidden="true">↗︎</span></div>
+              <p>{discipline.description}</p>
+              <p class="home-examples">{discipline.examples}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="selected-work" class="home-shell home-section" aria-labelledby="selected-title">
+        <div class="home-section-heading">
+          <div><p class="home-eyebrow">02 / Selected projects</p><h2 id="selected-title">Different formats. Same curiosity.</h2></div>
+          <a class="home-text-link" href="/projects/">View the full portfolio <span aria-hidden="true">↗︎</span></a>
+        </div>
+        <div class="home-work-grid">
+          {selectedWork.map((project, index) => (
+            <article class="home-project" id={index < 4 ? `${project.discipline}-work` : undefined}>
+              <a class="home-project-image" href={project.href} aria-label={`View ${project.title}`}>
+                <img src={image(project.image)} srcset={srcset(project.image)} sizes="(min-width: 760px) 50vw, 100vw" width="960" height="720" alt={project.alt} loading="lazy" decoding="async" />
+              </a>
+              <div class="home-project-meta"><p class="home-eyebrow">{project.type}</p><span class="home-number">{String(index + 1).padStart(2, '0')}</span></div>
+              <h3><a href={project.href}>{project.title} <span aria-hidden="true">↗︎</span></a></h3>
+              <p class="home-contribution">{project.contribution}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="home-experience-band" aria-labelledby="experience-title">
+        <div class="home-shell home-experience">
+          <div><p class="home-eyebrow">03 / Experience that connects the dots</p><h2 id="experience-title">20+ years.<br />An evolving practice.</h2></div>
+          <div>
+            <p>I directed digital campaign work as Senior Art Director at Ryan Partnership / Epsilon. Today, I’m Owner &amp; Creative Lead at Studio 10b, bringing together commercial design, motion and creative technology.</p>
+            <p class="home-client-label">Selected commercial experience</p>
+            <ul class="home-clients" aria-label="Selected clients"><li>Dove Men+Care</li><li>Heineken USA</li><li>Cigna</li><li>MetLife</li><li>Build-A-Bear</li></ul>
+            <a class="home-text-link" href="/brand-design/">Explore my professional portfolio <span aria-hidden="true">↗︎</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-shell home-section home-about" aria-labelledby="about-title">
+        <div><p class="home-eyebrow">04 / The person behind the practice</p><h2 id="about-title">Commercial experience.<br /><span>A maker’s perspective.</span></h2></div>
+        <div>
+          <p>I’m Dean Yeager, a Connecticut-based art director and designer working across commercial design, motion, web development and immersive environments. I connect visual craft with the technology and production needed to bring an idea into the world.</p>
+          <p>Fine art is an important part of that practice. Through Painted Paths, my acrylic landscapes move from the easel into exhibitions, handcrafted displays and digital galleries.</p>
+          <a class="home-text-link" href="/about/">More about me <span aria-hidden="true">↗︎</span></a>
+        </div>
+      </section>
+
+      <section id="contact" class="home-shell home-section home-contact" aria-labelledby="contact-title">
+        <p class="home-eyebrow">05 / Let’s connect</p>
+        <div class="home-contact-heading"><h2 id="contact-title">What can we make next?</h2><a class="home-button home-button-primary" href="mailto:deanyeager@me.com">Contact Dean <span aria-hidden="true">↗︎</span></a></div>
+        <p>Senior creative roles, agency collaborations, independent projects and conversations about art.</p>
+        <div class="home-destinations">
+          <a href="/brand-design/"><span>Professional portfolio</span><strong>Brand &amp; Art Direction <span aria-hidden="true">↗︎</span></strong></a>
+          <a href="https://www.studio10b.com/"><span>Independent creative practice</span><strong>Studio 10b <span aria-hidden="true">↗︎</span></strong></a>
+          <a href="https://paintedpaths.studio/"><span>Original paintings &amp; exhibitions</span><strong>Painted Paths <span aria-hidden="true">↗︎</span></strong></a>
+        </div>
+      </section>
+    </main>
+    <div class="home-shell"><Footer /></div>
+  </body>
+</html>

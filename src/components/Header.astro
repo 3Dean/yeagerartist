@@ -3,6 +3,7 @@ import { SITE } from "$/config";
 import SvgIcon from "./SvgIcon.astro";
 import ModeSwitcherBtn from "./ModeSwitcherBtn.svelte";
 import SearchBtn from "./SearchBtn.svelte";
+const { description = SITE.description } = Astro.props;
 ---
 
 <header class="header">
@@ -17,7 +18,7 @@ import SearchBtn from "./SearchBtn.svelte";
     </h3>
     <div class="header__meta-more flex">
       <p class="header__desc">
-        {SITE.description}
+        {description}
       </p>
       <nav class="header__nav flex">
         <ul class="header__ref-list">

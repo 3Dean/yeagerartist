@@ -9,6 +9,10 @@ export const NAV_ITEMS: NavItems = {
 		path: "/projects",
 		title: "projects",
 	},
+	brandDesign: {
+		path: "/brand-design/",
+		title: "Brand & Art Direction",
+	},
 	/* blog: {
 		path: "/blog",
 		title: "blog",
